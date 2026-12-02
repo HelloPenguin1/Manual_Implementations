@@ -36,4 +36,15 @@ It is more robust because it handles zero-norm vectors through safe division, su
 
 However, it still assumes compatible embedding dimensions and vector spaces, and requires additional input validation for production use
 
+
+Why the advanced version is useful
+
+Batching and vectorization: compares many queries with many documents in one NumPy operation, rather than calling the naive function repeatedly in Python. This can be much faster because matrix multiplication is optimized.
+Zero-vector handling: avoids division by zero. A zero vector gets similarity 0 with every vector; strictly speaking, cosine similarity for a zero vector is undefined, so this is a practical convention.
+Ranking: top_k sorts each query’s scores and returns the highest-scoring document indices. Stable sorting preserves input order for ties.
+Interview caveat: the trade-off is memory—the full pairwise score matrix can be large. Also, the advanced version assumes NumPy arrays with compatible dimensions; it doesn’t validate inputs, return the scores alongside the indices, or handle non-finite values. For very large document sets, discuss chunking or a nearest-neighbor index rather than building the entire matrix.
+
+A concise way to say it in an interview: “The naive implementation computes one cosine score directly. The advanced version applies the same formula row-wise, then uses matrix multiplication to efficiently score a batch of queries against a batch of documents, with safe zero-norm handling and top‑k retrieval.”
+
+
 '''

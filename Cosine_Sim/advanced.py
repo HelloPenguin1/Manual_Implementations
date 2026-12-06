@@ -14,7 +14,7 @@ def cosine_sim_matrix(Q, D):
 def top_k(Q, D, k):
     '''sorts scores in descending order (highest score first), and trims based on top k'''
     scores= cosine_sim_matrix(Q, D)
-    order = np.argsort(-scores, axis=1, kind='stable')
+    order = np.argsort(-scores, axis=1, kind='stable') #technically no need to dfine axis and kind
     return order[:, :k]
 
 

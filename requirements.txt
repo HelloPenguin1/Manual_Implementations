@@ -1,1 +1,9 @@
 numpy
+langchain
+pydantic
+mcp 
+httpx
+fastmcp 
+python-dotenv 
+rich 
+openai

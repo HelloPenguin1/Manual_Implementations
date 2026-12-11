@@ -6,4 +6,4 @@ httpx
 fastmcp 
 python-dotenv 
 rich 
-openai
+openai  
